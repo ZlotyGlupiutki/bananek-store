@@ -8,15 +8,23 @@ let products = [];
 function renderProducts(list) {
   const productList = document.getElementById("product-list");
   if (!productList) return;
-
   let cards = "";
   for (const item of list) {
+    let buttonsHtml = "";
+    if (item.soldOut) {
+      buttonsHtml = '<p class="sold-out">Sold out</p>';
+    } else {
+      buttonsHtml = `
+  <button type="button" onclick="addToCart('${item.id}')">Add</button>
+  <button type="button" onclick="removeOneFromCart('${item.id}')">Remove</button>
+  `;
+    }
+
     cards += `
       <div class="product-card">
         <img src="${item.image}" alt="${item.name}" width="120">
         <p>${item.name} - ${item.price}</p>
-        <button type="button" onclick="addToCart('${item.id}')">Add</button>
-        <button type="button" onclick="removeOneFromCart('${item.id}')">Remove</button>
+        ${buttonsHtml}
         <a href="${item.page}">Details</a>
       </div>
     `;
@@ -29,26 +37,67 @@ const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 
 if (searchForm && searchInput) {
-  searchInput.addEventListener("input", function() {
-    event.preventDefault(); // don't reload the page
+  function applySearch() {
+    updateProductList();
+  }
 
-    const query = searchInput.value.trim().toLowerCase();
+  searchInput.addEventListener("input", applySearch);
 
-    if (query === "") {
-      renderProducts(products); // empty search = show all
-      return;
-    }
-
-    const filtered = [];
-    for (const item of products) {
-      if (item.name.toLowerCase().includes(query)) {
-        filtered.push(item);
-      }
-    }
-
-    renderProducts(filtered);
+  searchForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    applySearch();
   });
 }
+
+function parsePrice(priceText) {
+  const num = Number(String(priceText).replace(/[^0-9.]/g, ""));
+  return Number.isNaN(num) ? 0 : num;
+}
+
+function sortProducts(list, mode) {
+  const copy = list.slice();
+
+  if (mode ==="name-asc") {
+    copy.sort(function (a,b) {
+      return a.name.localeCompare(b.name);
+    });
+  } else if (mode ==="price-asc") {
+    copy.sort(function (a,b) {
+    return parsePrice(a.price) - parsePrice(b.price);
+  });
+} else if (mode === "price-desc") {
+  copy.sort(function (a,b) {
+    return parsePrice(b.price) - parsePrice(a.price);
+  });
+}
+return copy;
+}
+
+//SORTING, SEARCHING
+const sortSelect = document.getElementById("sort-select");
+function updateProductList() {
+    // 1) Read search text (safe if search box missing on other pages)
+  let query = "";
+  if (searchInput) {
+    query = searchInput.value.trim().toLowerCase();
+  }
+  // 2) Filter: start from all products, keep names that match
+  let listToShow = [];
+  for (const item of products) {
+    if (query === "") {
+      listToShow.push(item);
+    } else if (item.name.toLowerCase().includes(query)) {
+      listToShow.push(item);
+    }
+  }
+  const mode = sortSelect ? sortSelect.value : "default";
+  const sorted = sortProducts(listToShow, mode);
+  renderProducts(sorted);
+}
+if (sortSelect) {
+  sortSelect.addEventListener("change", updateProductList);
+}
+
 //FETCH PRODUCTS FROM JSON
 fetch("products.json")
   .then(function (response) {
@@ -65,12 +114,12 @@ fetch("products.json")
     products = list;
     const productList = document.getElementById("product-list");
     if (productList) {
-      renderProducts(products);
+      updateProductList();
     }
     refreshCartDisplay();  // every page, including checkout
-    })
-    // 4) refreshCartDisplay() so cart lines use the new names/ids
- 
+  })
+  // 4) refreshCartDisplay() so cart lines use the new names/ids
+
   .catch(function (err) {
     console.error(err);
     // optional: show a message on the page
@@ -80,6 +129,7 @@ fetch("products.json")
 // 2. CART — saved in the browser under this name (stays after refresh)
 // =============================================================================
 const CART_STORAGE_KEY = "tinyStoreCartItems";
+const NEWSLETTER_STORAGE_KEY = "tinyStoreNewsletterEmails";
 const cartCountSpan = document.getElementById("cart-count");
 const cartSummaryBox = document.getElementById("cart-summary");
 
@@ -90,8 +140,37 @@ function readSavedCart() {
   try {
     const data = JSON.parse(saved);
     if (typeof data === "object" && data !== null && !Array.isArray(data)) return data;
-  } catch (_) {}
+  } catch (_) { }
   return {};
+}
+
+/** Read saved newsletter emails. Always an array. */
+function readNewsletterEmails() {
+  const saved = localStorage.getItem(NEWSLETTER_STORAGE_KEY);
+  if (saved == null || saved == "") return [];
+  try {
+    const data = JSON.parse(saved);
+    if (Array.isArray(data)) return data;
+  } catch (_) { }
+  return [];
+}
+
+function writeNewsletterEmails(list) {
+  localStorage.setItem(NEWSLETTER_STORAGE_KEY, JSON.stringify(list));
+}
+
+function addEmailtoNewsletter(email) {
+  const list = readNewsletterEmails();
+
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === email) {
+      return false;
+    }
+  }
+
+  list.push(email);
+  writeNewsletterEmails(list);
+  return true;
 }
 
 /** Save the whole cart object as text in the browser. */
@@ -110,7 +189,9 @@ function drawCartSummary() {
   let html = "";
   for (const item of products) {
     const qty = Number(cart[item.id]) || 0;
-    html += `<div class="cart-summary-line">${item.name} x ${qty}</div>`;
+    if (qty > 0) {
+      html += `<div class="cart-summary-line">${item.name} x ${qty}</div>`;
+    }
   }
   cartSummaryBox.innerHTML = html;
 }
@@ -131,6 +212,7 @@ function addToCart(productId) {
   let exists = false;
   for (const item of products) {
     if (item.id === productId) {
+      if (item.soldOut) return;
       exists = true;
       break;
     }
@@ -143,7 +225,7 @@ function addToCart(productId) {
   refreshCartDisplay();
 }
 
-function removeOneFromCart (productId) {
+function removeOneFromCart(productId) {
   let exists = false;
   for (const item of products) {
     if (item.id === productId) {
@@ -168,8 +250,8 @@ function removeOneFromCart (productId) {
 const checkoutForm = document.getElementById("checkout-form");
 const checkoutMessage = document.getElementById("checkout-message");
 
-if(checkoutForm) {
-  checkoutForm.addEventListener("submit", function(event) {
+if (checkoutForm) {
+  checkoutForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const name = document.getElementById("name-input").value.trim();
@@ -178,7 +260,7 @@ if(checkoutForm) {
     const cart = readSavedCart();
     let total = 0;
     for (const qty of Object.values(cart)) {
-    total += Number(qty);
+      total += Number(qty);
     }
     if (!checkoutMessage) return;
     if (total === 0) {
@@ -219,9 +301,15 @@ if (newsletterForm) {
       return;
     }
 
-    newsletterMessage.textContent =
-      "Thanks! We pretended to subscribe " + email + " to Bananek Tiny Store news.";
+    const isNew = addEmailtoNewsletter(email);
 
+    if (isNew) {
+      newsletterMessage.textContent =
+        "Thanks! We pretended to subscribe " + email + " to Bananek Tiny Store news.";
+    } else {
+      newsletterMessage.textContent =
+        "You're already on a list, " + email + "!";
+    }
     newsletterForm.reset();
   });
 }

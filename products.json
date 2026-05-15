@@ -20,6 +20,28 @@
       "image": "images/gruszka.png",
       "page": "gruszka.html",
       "id": "gruszka"
+    },
+    {
+      "name": "PinealON",
+      "price": "200$",
+      "image": "images/pinealon.png",
+      "page": "pinealon.html",
+      "id": "pinealon",
+      "soldOut": true
+    },
+    {
+      "name": "Aurora",
+      "price": "100$",
+      "image": "images/aurora.jpg",
+      "page": "aurora.html",
+      "id": "aurora"
+    },
+    {
+      "name": "Dyplom PJATK",
+      "price": "15$",
+      "image": "images/dyplom_pjatk.jpg",
+      "page": "dyplom_pjatk.html",
+      "id": "dyplom_pjatk"
     }
   ]
 }
