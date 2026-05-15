@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <title>Bananek - Tiny Store</title>
+  <link rel="stylesheet" href="./styles.css?v=11" type="text/css" />
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <header class="site-top">
+    <nav class="top-nav">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About ME</a>
+      </div>
+      <div class="nav-cart">
+        <div class="cart-count-row"><span>Cart:</span> <span id="cart-count">0</span></div>
+        <div id="cart-summary"></div>
+        <a href="checkout.html">Go to cart</a>
+        <button type="button" onclick="clearCart()">Clear cart</button>
+      </div>
+    </nav>
+    <div class="store-brand">
+      <h1>Bananek</h1>
+      <h2>Tiny Store</h2>
+    </div>
+  </header>
+  <main class="page-main">
+    <form id="search-form">
+      <label for="search-input">Search products:</label>
+      <input id="search-input" type="search" placeholder="" />
+      <button type="submit">Search</button>
+    </form>
+    <h3>Products</h3>
+    <div id="product-list"></div>
+    <!--<button id="meow-btn" type="button" onclick="toggleMeowButton()">meow</button> -->
+    <p class="highlight">This is bananek's tiny store.</p>
+    <section class="newsletter-block">
+      <h3>Newsletter</h3>
+      <form id="newsletter-form" novalidate>
+        <label for="newsletter-email">Your email:</label>
+        <input id="newsletter-email" type="email" placeholder="you@example.com" />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="newsletter-message"></p>
+    </section>
+    <!-- <img id="tiger-photo" src="tiger.jpg" alt="tiger" width="200" />
+  <button type="button" onclick="swapMaguuKenkiText()">genshin impact</button>
+  <p id="genshin-to-change">Maguu Kenki</p>
+  <p>Click here if you want to be stupid:
+    <a href="https://www.tiktok.com">DUMBIDIOTICSTUPIDMORRON</a>
+  </p>-->
+    <button type="button" onclick="toggleCatPanel()">Hide/show the fat cat</button>
+    <div id="to-hide"><img src="grubas.png"></div>
+  </main>
+</body>
+
+</html>

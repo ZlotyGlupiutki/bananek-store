@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <title>Checkout</title>
+  <link rel="stylesheet" href="./styles.css?v=12" type="text/css" />
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <header class="site-top">
+    <nav class="top-nav">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Back Home</a>
+
+      </div>
+    </nav>
+    <div class="store-brand">
+      <h1>Bananek</h1>
+      <h2>Tiny Store</h2>
+    </div>
+  </header>
+  <main class="page-main">
+    <h2>Checkout</h2>
+
+
+    <div class="cart-checkout">
+      <div class="cart-count-row-checkout"><span>Cart:</span> <span id="cart-count">0</span></div>
+      <div id="cart-summary"></div>
+      <button type="button" onclick="clearCart()">Clear cart</button>
+    </div>
+
+    <form id="checkout-form">
+      <label for="name-input">Your full name</label>
+      <input id="name-input" type="text" placeholder="">
+
+      <label for="e-mail-input">Your e-mail adress</label>
+      <input id="e-mail-input" type="email" placeholder="">
+      <button type="submit">Order</button>
+    </form>
+    <p id="checkout-message"></p>
+  </main>
+</body>
+
+</html>

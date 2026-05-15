@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <title>Love Malutki</title>
+    <link rel="stylesheet" href="./styles.css?v=11" type="text/css" />
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <div class="site-top">
+        <nav class="top-nav">
+            <div class="nav-links">
+              <a class="nav-link" href="index.html">Home</a>
+              <a class="nav-link" href="about.html">About ME</a>
+            </div>
+            <div class="nav-cart">
+              <div class="cart-count-row"><span>Cart:</span> <span id="cart-count">0</span></div>
+              <div id="cart-summary"></div>
+              <a href="checkout.html">Go to cart</a>
+              <button type="button" onclick="clearCart()">Clear cart</button>
+            </div>
+          </nav>
+    <div class="store-brand">
+      <h1>Bananek</h1>
+      <h2>Tiny Store</h2>
+    </div>
+    </div>
+    <div class="product-layout">
+        <img class="product-pic" src="images/lovemalutki.jpg" width="500">
+        <div class="product-info">
+            <h1>Love Malutki</h1>
+            <p class="product-price"> price: 1000$ </p>
+          <button type="button" onclick="addToCart('love-malutki')">Add to cart</button>
+            <p class="product-description">Love Malutki is a tiny, limited snapshot of pure charm: one very small, very
+                lovely person captured in a single photo you can keep close. Part of the world of Łysy z formą, it is a
+                rare little piece of that story—sweet, intimate, and made to be treasured. Only a few exist; each one is
+                a small love letter in picture form.</p>
+        </div>
+    </div>
+</body>

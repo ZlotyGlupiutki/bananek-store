@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "name": "Love Malutki",
+      "price": "1000$",
+      "image": "images/lovemalutki.jpg",
+      "page": "love-malutki.html",
+      "id": "love-malutki"
+    },
+    {
+      "name": "Złoty",
+      "price": "450$",
+      "image": "images/zloty.jpg",
+      "page": "zloty.html",
+      "id": "zloty"
+    },
+    {
+      "name": "Gruszka",
+      "price": "5$",
+      "image": "images/gruszka.png",
+      "page": "gruszka.html",
+      "id": "gruszka"
+    }
+  ]
+}
