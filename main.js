@@ -8,6 +8,10 @@ let products = [];
 function renderProducts(list) {
   const productList = document.getElementById("product-list");
   if (!productList) return;
+  if (list.length === 0) {
+    productList.innerHTML = '<p class="no-products">No products found.</p>';
+    return;
+  }
   let cards = "";
   for (const item of list) {
     let buttonsHtml = "";

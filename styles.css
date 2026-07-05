@@ -363,3 +363,10 @@ button {
   color: #888;
   font-weight: bold;
 }
+
+.no-products {
+  text-align: center;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #555;
+}
